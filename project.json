@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "mobile-app",
+  "entrypoints": [
+    {
+      "path": "src/main.ts",
+      "purpose": "Starts the Tauri webview UI"
+    },
+    {
+      "path": "src/app.ts",
+      "purpose": "Coordinates opening, editing, unsaved changes, preview and saving"
+    },
+    {
+      "path": "src/services/FileService.ts",
+      "purpose": "Selects and reads or writes the user-approved document"
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "purpose": "Registers native Android content and desktop plugins"
+    },
+    {
+      "path": "agents/architecture/README.md",
+      "purpose": "專案架構、主要流程與修改入口"
+    }
+  ],
+  "commands": {
+    "test": "npm test -- --run",
+    "e2e": "npm run test:e2e",
+    "build": "npm run build",
+    "native": "cargo check --manifest-path src-tauri/Cargo.toml"
+  }
+}

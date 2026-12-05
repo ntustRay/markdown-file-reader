@@ -1,0 +1,25 @@
+{
+  "publishWorkflow": true,
+  "annotations": [
+    {
+      "from": "src",
+      "to": "src/services",
+      "kind": "document",
+      "label": "File selection passes through FileService before replacing the document",
+      "evidence": {
+        "path": "src/app.ts",
+        "fragment": ": await this.fileService.openDocument();"
+      }
+    },
+    {
+      "from": "src/services",
+      "to": "src-tauri/plugins/android-content",
+      "kind": "ipc",
+      "label": "Android saves write through the native content URI plugin",
+      "evidence": {
+        "path": "src/services/FileService.ts",
+        "fragment": "await invoke('plugin:android-content|write_content_uri',"
+      }
+    }
+  ]
+}
