@@ -1,0 +1,202 @@
+{
+  "schema": "repotrail/workflow-v1",
+  "snapshotId": "5f1e574588106e59dc117df62a42b10830bfe4baec9c6606a306e2b98e1f13cd",
+  "partial": false,
+  "totals": {
+    "modules": 8,
+    "connections": 13,
+    "annotations": 2
+  },
+  "modules": [
+    {
+      "id": ".",
+      "label": "根目錄"
+    },
+    {
+      "id": "docs",
+      "label": "docs"
+    },
+    {
+      "id": "src",
+      "label": "src"
+    },
+    {
+      "id": "src-tauri",
+      "label": "src-tauri"
+    },
+    {
+      "id": "src-tauri/plugins/android-content",
+      "label": "src-tauri/plugins/android-content"
+    },
+    {
+      "id": "src/domain",
+      "label": "src/domain"
+    },
+    {
+      "id": "src/services",
+      "label": "src/services"
+    },
+    {
+      "id": "tests",
+      "label": "tests"
+    }
+  ],
+  "connections": [
+    {
+      "from": "tests",
+      "to": "src/services",
+      "kind": "calls",
+      "count": 55,
+      "evidence": {
+        "path": "tests/unit/ExternalLinkService.test.ts",
+        "line": 15
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/domain",
+      "kind": "calls",
+      "count": 25,
+      "evidence": {
+        "path": "tests/unit/Document.test.ts",
+        "line": 16
+      }
+    },
+    {
+      "from": "src",
+      "to": "src/services",
+      "kind": "calls",
+      "count": 16,
+      "evidence": {
+        "path": "src/app.ts",
+        "line": 63
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/domain",
+      "kind": "imports",
+      "count": 10,
+      "evidence": {
+        "path": "tests/unit/Document.test.ts",
+        "line": 2
+      }
+    },
+    {
+      "from": "src",
+      "to": "src/services",
+      "kind": "imports",
+      "count": 9,
+      "evidence": {
+        "path": "src/app.ts",
+        "line": 5
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/services",
+      "kind": "imports",
+      "count": 8,
+      "evidence": {
+        "path": "tests/unit/ExternalLinkService.test.ts",
+        "line": 3
+      }
+    },
+    {
+      "from": "src/services",
+      "to": "src/domain",
+      "kind": "imports",
+      "count": 7,
+      "evidence": {
+        "path": "src/services/FileService.ts",
+        "line": 4
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src",
+      "kind": "calls",
+      "count": 6,
+      "evidence": {
+        "path": "tests/unit/Localization.test.ts",
+        "line": 6
+      }
+    },
+    {
+      "from": "src",
+      "to": "src/domain",
+      "kind": "calls",
+      "count": 4,
+      "evidence": {
+        "path": "src/app.ts",
+        "line": 102
+      }
+    },
+    {
+      "from": "src",
+      "to": "src/domain",
+      "kind": "imports",
+      "count": 4,
+      "evidence": {
+        "path": "src/app.ts",
+        "line": 3
+      }
+    },
+    {
+      "from": "src/services",
+      "to": "src-tauri/plugins/android-content",
+      "kind": "calls",
+      "count": 4,
+      "evidence": {
+        "path": "src/services/FileService.ts",
+        "line": 19
+      }
+    },
+    {
+      "from": "src/services",
+      "to": "src/domain",
+      "kind": "calls",
+      "count": 4,
+      "evidence": {
+        "path": "src/services/FileService.ts",
+        "line": 28
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src",
+      "kind": "imports",
+      "count": 3,
+      "evidence": {
+        "path": "tests/unit/Localization.test.ts",
+        "line": 2
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "from": "src",
+      "to": "src/services",
+      "label": "File selection passes through FileService before replacing the document",
+      "kind": "document",
+      "state": "current",
+      "reason": "verified",
+      "evidence": {
+        "path": "src/app.ts",
+        "line": 129
+      }
+    },
+    {
+      "from": "src/services",
+      "to": "src-tauri/plugins/android-content",
+      "label": "Android saves write through the native content URI plugin",
+      "kind": "ipc",
+      "state": "current",
+      "reason": "verified",
+      "evidence": {
+        "path": "src/services/FileService.ts",
+        "line": 179
+      }
+    }
+  ]
+}
